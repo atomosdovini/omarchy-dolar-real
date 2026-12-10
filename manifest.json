@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "io.github.atomosdovini.dolar-real",
+  "name": "Dólar Real",
+  "version": "1.0.0",
+  "author": "atomosdovini",
+  "license": "MIT",
+  "description": "US dollar to Brazilian real (USD-BRL) rate in the bar. Cotação do dólar em reais.",
+  "kinds": ["bar-widget"],
+  "entryPoints": { "barWidget": "BarWidget.qml" },
+  "barWidget": {
+    "displayName": "Dólar Real",
+    "description": "Cotação do dólar em reais (USD-BRL)",
+    "category": "Info",
+    "allowMultiple": false,
+    "defaultSection": "center"
+  }
+}
