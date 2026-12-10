@@ -11,7 +11,7 @@ BarWidget {
   property bool failed: false
 
   function money(value) {
-    return "R$ " + Number(value).toFixed(2).replace(".", ",")
+    return "R$ " + Number(value).toFixed(2)
   }
 
   function refresh() {
@@ -19,12 +19,12 @@ BarWidget {
   }
 
   function details() {
-    if (!quote) return failed ? "Sem conexão com a AwesomeAPI" : "Carregando cotação…"
+    if (!quote) return failed ? "Can't reach AwesomeAPI" : "Loading rate…"
     var pct = Number(quote.pctChange)
-    return "Dólar: " + money(quote.bid) + " (" + (pct >= 0 ? "+" : "") + pct.toFixed(2).replace(".", ",") + "% hoje)"
-      + "\nMín " + money(quote.low) + " · Máx " + money(quote.high)
-      + "\nCotação de " + Qt.formatDateTime(new Date(Number(quote.timestamp) * 1000), "dd/MM HH:mm")
-      + (failed ? "\nFalha na última atualização" : "")
+    return "US dollar: " + money(quote.bid) + " (" + (pct >= 0 ? "+" : "") + pct.toFixed(2) + "% today)"
+      + "\nLow " + money(quote.low) + " · High " + money(quote.high)
+      + "\nQuoted " + Qt.formatDateTime(new Date(Number(quote.timestamp) * 1000), "MMM d, HH:mm")
+      + (failed ? "\nLast update failed" : "")
   }
 
   implicitWidth: button.implicitWidth
@@ -42,7 +42,7 @@ BarWidget {
       if (exitCode === 0) {
         try { data = JSON.parse(output.text).USDBRL } catch (e) {}
       }
-      // Em caso de erro mantém o último valor, só esmaecido.
+      // On error, keep the last value and just dim it.
       root.failed = !(data && isFinite(Number(data.bid)))
       if (!root.failed) root.quote = data
     }
@@ -60,7 +60,7 @@ BarWidget {
     id: button
     anchors.fill: parent
     bar: root.bar
-    // Barra vertical é estreita: mostra só o número.
+    // A vertical bar is narrow: show only the number.
     text: {
       var value = root.quote ? root.money(root.quote.bid) : "R$ —"
       return root.vertical ? value.slice(3) : "US$ " + value
