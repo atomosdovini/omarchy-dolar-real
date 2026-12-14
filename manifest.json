@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.atomosdovini.dolar-real",
   "name": "USD to BRL",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "author": "atomosdovini",
   "license": "MIT",
   "description": "US dollar to Brazilian real (USD-BRL) rate in the bar.",

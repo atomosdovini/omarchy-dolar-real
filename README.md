@@ -4,9 +4,9 @@ US dollar to Brazilian real (USD-BRL) rate in the Omarchy bar.
 
 ![The USD to BRL rate next to the clock](preview.png)
 
-- Updates every 60 seconds; click to refresh now
+- Updates every hour; click it to refresh right away
 - Hover for the day's change, low, high and quote time
-- Keeps the last value, dimmed, if a request fails
+- Keeps the last value, dimmed, if a request fails, and retries every 5 minutes
 - No API key, no account, nothing to configure, no AI
 
 ## Install
@@ -36,7 +36,7 @@ omarchy plugin remove io.github.atomosdovini.dolar-real
 ## Dependencies and network
 
 - Requires Omarchy 4 (omarchy-shell) and `curl`.
-- Makes one HTTPS request per minute (per monitor) to
+- Makes one HTTPS request per hour (per monitor), plus one per click, to
   `https://economia.awesomeapi.com.br/json/last/USD-BRL`.
   Data by [AwesomeAPI](https://docs.awesomeapi.com.br/api-de-moedas), a third-party
   service not affiliated with this plugin. Values are informational only.

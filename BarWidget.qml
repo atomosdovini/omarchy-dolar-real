@@ -24,7 +24,7 @@ BarWidget {
     return "US dollar: " + money(quote.bid) + " (" + (pct >= 0 ? "+" : "") + pct.toFixed(2) + "% today)"
       + "\nLow " + money(quote.low) + " · High " + money(quote.high)
       + "\nQuoted " + Qt.formatDateTime(new Date(Number(quote.timestamp) * 1000), "MMM d, HH:mm")
-      + (failed ? "\nLast update failed" : "")
+      + (failed ? "\nLast update failed, retrying" : "\nClick to refresh")
   }
 
   implicitWidth: button.implicitWidth
@@ -48,8 +48,10 @@ BarWidget {
     }
   }
 
+  // Hourly when the last fetch worked; retry every 5 minutes while there is
+  // nothing to show or the last fetch failed. A click refreshes right away.
   Timer {
-    interval: 60000
+    interval: root.quote && !root.failed ? 3600000 : 300000
     running: true
     repeat: true
     triggeredOnStart: true
