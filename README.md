@@ -6,7 +6,8 @@ US dollar to Brazilian real (USD-BRL) rate in the Omarchy bar.
 
 - Updates every hour; click it to refresh right away
 - Hover for the day's change, low, high and quote time
-- Keeps the last value, dimmed, if a request fails, and retries every 5 minutes
+- If AwesomeAPI refuses a request (for example its quota), shows the daily ECB reference rate instead and tries the live rate again every 15 minutes
+- If both fail it keeps the last value, dimmed, and retries every 5 minutes
 - No API key, no account, nothing to configure, no AI
 
 ## Install
@@ -39,7 +40,11 @@ omarchy plugin remove io.github.atomosdovini.dolar-real
 - Makes one HTTPS request per hour (per monitor), plus one per click, to
   `https://economia.awesomeapi.com.br/json/last/USD-BRL`.
   Data by [AwesomeAPI](https://docs.awesomeapi.com.br/api-de-moedas), a third-party
-  service not affiliated with this plugin. Values are informational only.
+  service not affiliated with this plugin.
+- Only if that request fails, it also asks
+  `https://api.frankfurter.dev/v1/latest?base=USD&symbols=BRL`
+  ([Frankfurter](https://frankfurter.dev), European Central Bank reference rates).
+- Replies are read through a 16 KiB cap. Values are informational only.
 
 ## License
 
