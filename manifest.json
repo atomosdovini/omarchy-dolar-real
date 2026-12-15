@@ -1,16 +1,16 @@
 {
   "schemaVersion": 1,
   "id": "io.github.atomosdovini.dolar-real",
-  "name": "USD to BRL",
-  "version": "1.3.0",
+  "name": "Currency Ticker",
+  "version": "1.4.0",
   "author": "atomosdovini",
   "license": "MIT",
-  "description": "US dollar to Brazilian real (USD-BRL) rate in the bar.",
+  "description": "The exchange rate you check all day, always in your bar. Pick any currency pair, see today's trend. No API key.",
   "kinds": ["bar-widget"],
   "entryPoints": { "barWidget": "BarWidget.qml" },
   "barWidget": {
-    "displayName": "USD to BRL",
-    "description": "US dollar to Brazilian real rate",
+    "displayName": "Currency Ticker",
+    "description": "One exchange rate in your bar, with today's trend",
     "category": "Info",
     "allowMultiple": false,
     "defaultSection": "center"
