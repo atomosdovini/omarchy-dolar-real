@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "io.github.atomosdovini.dolar-real",
   "name": "Currency Ticker",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "author": "atomosdovini",
   "license": "MIT",
   "description": "The exchange rate you check all day, always in your bar. Pick any currency pair, see today's trend. No API key.",

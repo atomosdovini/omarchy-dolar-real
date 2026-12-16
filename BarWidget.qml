@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // Currency Ticker: one exchange rate in the Omarchy bar, the one you follow.
@@ -232,7 +233,7 @@ BarWidget {
 
     Text {
       text: root.name(root.current)
-      color: root.bar ? root.bar.barForeground : Color.foreground
+      color: root.bar ? root.bar.barForeground : Commons.Color.foreground
       opacity: 0.6
       font.family: root.bar ? root.bar.fontFamily : Style.font.family
       font.pixelSize: Style.font.caption
@@ -241,7 +242,7 @@ BarWidget {
     }
     Text {
       text: root.quote ? root.fmt(root.quote.bid) : "—"
-      color: root.bar ? root.bar.barForeground : Color.foreground
+      color: root.bar ? root.bar.barForeground : Commons.Color.foreground
       font.family: root.bar ? root.bar.fontFamily : Style.font.family
       font.pixelSize: Style.font.body
       font.bold: true
@@ -251,7 +252,7 @@ BarWidget {
     Text {
       visible: root.trending
       text: (root.rising ? "▲" : "▼") + " " + Math.abs(root.quote ? root.quote.pct : 0).toFixed(2) + "%"
-      color: root.rising ? root.upColor : Color.urgent
+      color: root.rising ? root.upColor : Commons.Color.urgent
       font.family: root.bar ? root.bar.fontFamily : Style.font.family
       font.pixelSize: Style.font.caption
       renderType: Text.NativeRendering
@@ -260,7 +261,7 @@ BarWidget {
     Text {
       visible: root.quote && root.quote.reference
       text: "ECB"
-      color: root.bar ? root.bar.barForeground : Color.foreground
+      color: root.bar ? root.bar.barForeground : Commons.Color.foreground
       opacity: 0.6
       font.family: root.bar ? root.bar.fontFamily : Style.font.family
       font.pixelSize: Style.font.caption
